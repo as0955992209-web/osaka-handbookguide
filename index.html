@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1F4E78" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="2027大阪旅遊❤️" />
+  <title>2027大阪旅遊❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F4F8FB',
+            paperDark: '#E3ECF3',
+            akacha: '#1F4E78',
+            matcha: '#4A7C7E',
+            mustard: '#C99E48',
+            ink: '#1E2D3D',
+            inkLight: '#53677A',
+            indigoJp: '#2B6CB0',
+            cream: '#FFFFFF'
+          },
+          fontFamily: {
+            cute: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 8px 24px rgba(31, 78, 120, 0.08)',
+            sticker: '0 3px 0 rgba(30, 45, 61, 0.14)',
+            polaroid: '0 10px 24px rgba(31, 78, 120, 0.12)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html { font-size: 17px; }
+    body {
+      background-color: #EEF4F9;
+      background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(232, 242, 249, 0.85) 38%, rgba(213, 228, 240, 0.9) 100%),
+        radial-gradient(circle at 82% 10%, rgba(31, 78, 120, 0.10) 0%, transparent 42%),
+        radial-gradient(circle at 18% 88%, rgba(74, 124, 126, 0.10) 0%, transparent 45%);
+      color: #1E2D3D;
+      font-family: "Noto Sans TC", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+    }
+    h1, h2, h3, .font-cute { font-family: "Zen Maru Gothic", "Noto Sans TC", sans-serif; }
+    .scroll-bar-cute { scrollbar-width: thin; scrollbar-color: rgba(31, 78, 120, 0.45) rgba(30, 45, 61, 0.06); cursor: grab; padding-bottom: 6px; }
+    .scroll-bar-cute::-webkit-scrollbar { height: 7px; }
+    .scroll-bar-cute::-webkit-scrollbar-thumb { background: rgba(31, 78, 120, 0.42); border-radius: 999px; }
+    .btn-cute { transition: transform 0.12s ease, box-shadow 0.12s ease; }
+    .btn-cute:active { transform: translateY(2px); }
+    .polaroid { background: #FFFFFF; padding: 10px 10px 16px 10px; border-radius: 18px; border: 1.5px solid #D9E4EE; box-shadow: 0 10px 24px rgba(31, 78, 120, 0.1); }
+    .route-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; background: linear-gradient(135deg, rgba(31, 78, 120, 0.12), rgba(74, 124, 126, 0.14));
+      color: #1F4E78; border: 1px solid rgba(31, 78, 120, 0.24);
+    }
+    .tab-panel { animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    [contenteditable="true"]:hover { outline: 1px dashed rgba(31, 78, 120, 0.5); border-radius: 8px; }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+
+  <header class="sticky top-0 z-40 bg-[#F4F8FB]/92 backdrop-blur-md border-b border-akacha/15 shadow-sm" style="padding-top: env(safe-area-inset-top);">
+    <div class="max-w-4xl mx-auto px-4 pt-3 pb-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="appIconDisplay" contenteditable="true" class="w-11 h-11 rounded-2xl bg-akacha text-white flex items-center justify-center shadow-sticker shrink-0 text-2xl">🗻</div>
+          <div class="min-w-0">
+            <h1 id="appTitleDisplay" contenteditable="true" class="font-cute font-black text-xl sm:text-2xl leading-tight text-ink truncate">2027大阪旅遊❤️</h1>
+            <div class="flex items-center gap-2 mt-0.5 flex-wrap">
+              <span id="appSubtitleDisplay" contenteditable="true" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-akacha/10 text-akacha border border-akacha/25">1/13–1/20・富士藍白慢旅</span>
+              <span id="saveStatusText" class="text-xs text-matcha font-medium"><i class="fa-solid fa-circle-check"></i> 已儲存在本機</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="undoActionBtn" disabled class="btn-cute px-3 py-2 rounded-2xl bg-cream text-ink border border-akacha/25 text-xs sm:text-sm font-bold shadow-sticker disabled:opacity-40" title="返回上一步操作">
+            <i class="fa-solid fa-rotate-left"></i><span class="hidden sm:inline ml-1">復原</span><span id="undoCountBadge" class="ml-1 text-akacha">0</span>
+          </button>
+          <button id="openNavManageBtn" class="btn-cute px-3 py-2 rounded-2xl bg-cream text-ink border border-akacha/25 text-xs sm:text-sm font-bold shadow-sticker"><i class="fa-solid fa-sliders"></i><span class="hidden sm:inline ml-1">管理列表</span></button>
+          <button id="openCustomFeatureBtn" class="btn-cute px-3 py-2 rounded-2xl bg-matcha text-white text-xs sm:text-sm font-bold shadow-sticker"><i class="fa-solid fa-plus"></i><span class="ml-1">自訂功能</span></button>
+          <button id="openSyncModalBtn" class="btn-cute px-3 py-2 rounded-2xl bg-akacha text-white text-xs sm:text-sm font-bold shadow-sticker"><i class="fa-solid fa-right-left"></i><span class="hidden sm:inline ml-1">同步／共編</span></button>
+        </div>
+      </div>
+      <nav id="navTabsBar" class="flex gap-2 overflow-x-auto scroll-bar-cute mt-3 select-none"></nav>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 pt-5 space-y-5">
+
+    <!-- 航班住宿 -->
+    <section id="tab-flight" class="tab-panel space-y-5">
+      <div class="bg-cream/95 rounded-3xl p-5 border border-akacha/15 shadow-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="font-cute font-black text-xl text-ink">✈️ 來回航班資訊</h2>
+          <span id="flightBadge" contenteditable="true" class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-paperDark text-akacha">TPE ↔ KIX・2成人</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="rounded-2xl bg-paper p-4 border border-dashed border-akacha/45">
+            <div id="flOutDate" contenteditable="true" class="text-sm font-bold text-akacha mb-1">去程 1/13</div>
+            <div class="flex items-center justify-between">
+              <div><div id="flOutDepTime" contenteditable="true" class="font-cute font-black text-2xl">07:00</div><div id="flOutDepPort" contenteditable="true" class="text-sm text-inkLight">TPE</div></div>
+              <i class="fa-solid fa-plane text-akacha text-lg"></i>
+              <div class="text-right"><div id="flOutArrTime" contenteditable="true" class="font-cute font-black text-2xl">10:25</div><div id="flOutArrPort" contenteditable="true" class="text-sm text-inkLight">KIX</div></div>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-paper p-4 border border-dashed border-matcha/50">
+            <div id="flRetDate" contenteditable="true" class="text-sm font-bold text-matcha mb-1">回程 1/20</div>
+            <div class="flex items-center justify-between">
+              <div><div id="flRetDepTime" contenteditable="true" class="font-cute font-black text-2xl">18:55</div><div id="flRetDepPort" contenteditable="true" class="text-sm text-inkLight">KIX</div></div>
+              <i class="fa-solid fa-plane fa-flip-horizontal text-matcha text-lg"></i>
+              <div class="text-right"><div id="flRetArrTime" contenteditable="true" class="font-cute font-black text-2xl">21:30</div><div id="flRetArrPort" contenteditable="true" class="text-sm text-inkLight">TPE</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-cream/95 rounded-3xl p-5 border border-akacha/15 shadow-card">
+        <h2 class="font-cute font-black text-xl text-ink mb-2">🏡 <span id="hotelName" contenteditable="true">住宿：FDS ZEAL（櫻川）</span></h2>
+        <p id="hotelAddr" contenteditable="true" class="text-base text-ink/90">2 Chome-9-23 Sakuragawa, Naniwa Ward, Osaka, 556-0022 日本</p>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button onclick="copyText(appData.hotel.addr, '已複製住宿地址！')" class="btn-cute px-3.5 py-2 rounded-xl bg-paper border border-akacha/25 text-sm font-bold">複製地址</button>
+          <a id="hotelMapLink" href="https://www.google.com/maps/search/?api=1&query=2+Chome-9-23+Sakuragawa,+Naniwa+Ward,+Osaka,+556-0022+Japan" target="_blank" rel="noopener" class="btn-cute px-3.5 py-2 rounded-xl bg-akacha text-white text-sm font-bold">開 Google 地圖</a>
+          <label class="btn-cute px-3.5 py-2 rounded-xl bg-matcha text-white text-sm font-bold cursor-pointer"><i class="fa-solid fa-image mr-1"></i>上傳憑證照<input type="file" accept="image/*" multiple onchange="handleVoucherUpload(event)" class="hidden" /></label>
+        </div>
+        <div id="voucherGallery" class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4"></div>
+      </div>
+
+      <div class="bg-cream/95 rounded-3xl p-5 border border-akacha/15 shadow-card">
+        <h3 class="font-cute font-bold text-lg text-ink mb-2">📝 共用備忘錄</h3>
+        <textarea id="flightNotesInput" rows="3" class="w-full rounded-2xl bg-paper border border-akacha/20 p-3.5 text-base"></textarea>
+      </div>
+    </section>
+
+    <!-- 交通總覽 -->
+    <section id="tab-transit" class="tab-panel hidden space-y-4">
+      <div class="bg-cream/95 rounded-3xl p-5 border border-akacha/15 shadow-card space-y-4">
+        <h2 class="font-cute font-black text-xl text-ink">🚇 更新版詳細交通總覽</h2>
+        <div id="transitOverviewList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- 每日行程 -->
+    <section id="tab-itinerary" class="tab-panel hidden space-y-4">
+      <div class="bg-cream/95 rounded-3xl p-3 border border-akacha/15 shadow-card"><div id="dateTimeline" class="flex gap-2 overflow-x-auto scroll-bar-cute select-none"></div></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <div><h2 id="currentDayTitle" class="font-cute font-black text-xl text-ink">Day 1（1/13）</h2><div id="currentDaySubtitle" contenteditable="true" class="text-sm font-bold text-akacha mt-0.5"></div></div>
+        <button id="openAddItineraryBtn" class="btn-cute px-4 py-2 rounded-2xl bg-akacha text-white font-cute font-bold text-sm"><i class="fa-solid fa-plus mr-1"></i>新增行程</button>
+      </div>
+      <div class="bg-cream/95 rounded-3xl p-4 border border-akacha/15 shadow-card space-y-3">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-sm">
+          <div><label class="block font-bold text-inkLight mb-1">最高溫</label><input id="weatherHigh" type="number" class="w-full rounded-xl bg-paper border px-2.5 py-1.5 font-bold" /></div>
+          <div><label class="block font-bold text-inkLight mb-1">最低溫</label><input id="weatherLow" type="number" class="w-full rounded-xl bg-paper border px-2.5 py-1.5 font-bold" /></div>
+          <div><label class="block font-bold text-inkLight mb-1">天氣</label><select id="weatherCondition" class="w-full rounded-xl bg-paper border px-2 py-1.5 font-bold"><option value="sunny">☀️ 晴朗</option><option value="cloudy">⛅ 多雲</option><option value="windy">🌬️ 強風</option><option value="rain">🌧️ 下雨</option></select></div>
+          <div><label class="block font-bold text-inkLight mb-1">怕冷程度</label><select id="weatherColdPref" class="w-full rounded-xl bg-paper border px-2 py-1.5 font-bold"><option value="normal">適中</option><option value="sensitive">很怕冷</option><option value="hot">易流汗</option></select></div>
+          <div><label class="block font-bold text-inkLight mb-1">型態</label><select id="weatherTripType" class="w-full rounded-xl bg-paper border px-2 py-1.5 font-bold"><option value="mixed">室內外各半</option><option value="outdoor">戶外久走</option><option value="mall">百貨為主</option></select></div>
+        </div>
+        <div id="outfitAdviceBox" class="rounded-2xl bg-paper p-3.5 border border-akacha/15 text-sm space-y-1"></div>
+      </div>
+      <div id="itineraryList" class="space-y-3.5"></div>
+    </section>
+
+    <!-- 注意事項 -->
+    <section id="tab-tips" class="tab-panel hidden space-y-4">
+      <div class="bg-cream/95 rounded-3xl p-5 border border-akacha/15 shadow-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-cute font-black text-xl text-ink">💡 注意事項（小提醒／小技巧）</h2>
+          <button id="openAddTipBtn" class="btn-cute px-4 py-2 rounded-2xl bg-akacha text-white font-cute font-bold text-sm"><i class="fa-solid fa-plus mr-1"></i>新增提醒</button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setTipFilter('all')" id="tipFilter-all" class="px-3 py-1.5 rounded-full text-sm font-bold bg-akacha text-white">全部</button>
+          <button onclick="setTipFilter('high')" id="tipFilter-high" class="px-3 py-1.5 rounded-full text-sm font-bold bg-paper border">🔴 高重要</button>
+          <button onclick="setTipFilter('medium')" id="tipFilter-medium" class="px-3 py-1.5 rounded-full text-sm font-bold bg-paper border">🟡 中重要</button>
+          <button onclick="setTipFilter('low')" id="tipFilter-low" class="px-3 py-1.5 rounded-full text-sm font-bold bg-paper border">🟢 參考</button>
+        </div>
+        <div id="tipsList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- 步數記錄 -->
+    <section id="tab-steps" class="tab-panel hidden space-y-4">
+      <div class="bg-cream/95 rounded-3xl p-5 border border-akacha/15 shadow-card space-y-4">
+        <div class="flex items-center justify-between"><h2 class="font-cute font-black text-xl">🦶 每日步數記錄器</h2><div class="text-sm font-bold">目標 <input id="stepGoalInput" type="number" class="w-24 rounded-lg bg-paper border px-2 py-1 text-center" /> 步</div></div>
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="rounded-2xl bg-akacha text-white p-3"><div class="text-xs">總步數</div><div id="stepsTotal" class="font-cute font-black text-2xl">0</div></div>
+          <div class="rounded-2xl bg-paper p-3"><div class="text-xs text-inkLight">日均</div><div id="stepsAvg" class="font-cute font-black text-2xl text-indigoJp">0</div></div>
+          <div class="rounded-2xl bg-paper p-3"><div class="text-xs text-inkLight">距離</div><div id="stepsKm" class="font-cute font-black text-2xl text-matcha">0 km</div></div>
+        </div>
+        <div id="stepsList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- 新制退稅 -->
+    <section id="tab-taxfree" class="tab-panel hidden space-y-4">
+      <div class="bg-cream/95 rounded-3xl p-5 border border-akacha/15 shadow-card space-y-3">
+        <h2 class="font-cute font-black text-xl">🧾 新制退稅＆機場規定</h2>
+        <textarea id="taxNotesInput" rows="8" class="w-full rounded-2xl bg-paper border p-3.5 text-base"></textarea>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+          <div><label class="block text-xs font-bold text-inkLight mb-1">含稅 JPY</label><input id="taxInputJpy" type="number" value="11000" class="w-full rounded-xl bg-paper border px-3 py-2 font-bold" /></div>
+          <div><label class="block text-xs font-bold text-inkLight mb-1">稅率 %</label><input id="taxRateInput" type="number" value="10" class="w-full rounded-xl bg-paper border px-3 py-2 font-bold" /></div>
+          <div class="rounded-2xl bg-paper p-3"><div class="text-xs text-inkLight">未稅參考</div><div id="taxBaseJpy" class="font-cute font-black text-xl text-indigoJp">¥ 10,000</div></div>
+          <div class="rounded-2xl bg-paper p-3"><div class="text-xs text-inkLight">約可退稅</div><div id="taxRefundJpy" class="font-cute font-black text-xl text-matcha">¥ 1,000</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 行李清單 -->
+    <section id="tab-packing" class="tab-panel hidden space-y-4">
+      <div class="bg-cream/95 rounded-3xl p-5 border border-akacha/15 shadow-card space-y-3">
+        <div class="flex items-center justify-between"><h2 class="font-cute font-black text-xl">🧳 行李準備清單</h2><span id="packingPercent" class="font-cute font-black text-xl text-matcha">0%</span></div>
+        <div class="w-full h-3 bg-paperDark rounded-full overflow-hidden"><div id="packingProgressBar" class="h-full bg-matcha" style="width:0%"></div></div>
+        <div id="packingCountText" class="text-sm text-inkLight">已勾選 0 / 0 項</div>
+        <form id="packingForm" class="flex flex-col sm:flex-row gap-2">
+          <input id="packCategory" type="text" value="去國・隨身行李" class="rounded-xl bg-paper border px-3 py-2 text-sm font-bold sm:w-48" />
+          <input id="packItemInput" type="text" required placeholder="新增行李項目..." class="flex-1 rounded-xl bg-paper border px-3 py-2 text-sm" />
+          <label class="btn-cute px-3 py-2 rounded-xl bg-paper border text-sm font-bold cursor-pointer"><i class="fa-solid fa-image mr-1"></i><span id="packPhotoStatus">附圖</span><input id="packPhotoInput" type="file" accept="image/*" class="hidden" /></label>
+          <button type="submit" class="btn-cute px-4 py-2 rounded-xl bg-matcha text-white font-bold text-sm">新增</button>
+        </form>
+        <div id="packingList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- 美食必吃 -->
+    <section id="tab-food" class="tab-panel hidden space-y-4">
+      <div class="bg-cream/95 rounded-3xl p-5 border border-akacha/15 shadow-card flex items-center justify-between">
+        <div><h2 class="font-cute font-black text-xl">🍜 美食必吃清單</h2><p id="foodProgressText" class="text-sm text-inkLight">已吃 0 / 0 家</p></div>
+        <button id="openAddFoodBtn" class="btn-cute px-4 py-2 rounded-2xl bg-akacha text-white font-bold text-sm">新增必吃</button>
+      </div>
+      <div id="foodList" class="space-y-3"></div>
+    </section>
+
+    <!-- 記帳共編 -->
+    <section id="tab-expense" class="tab-panel hidden space-y-4">
+      <div class="bg-cream/95 rounded-3xl p-5 border border-akacha/15 shadow-card space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2"><h2 class="font-cute font-black text-xl">💰 記帳共編</h2><div class="text-sm font-bold">1 JPY = <input id="rateInput" type="number" step="0.001" class="w-24 rounded-lg bg-paper border px-2 py-1 text-center" /> TWD</div></div>
+        <form id="expenseForm" class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+          <select id="expDate" class="rounded-xl bg-paper border px-3 py-2 text-sm"><option>1/13</option><option>1/14</option><option>1/15</option><option>1/16</option><option>1/17</option><option>1/18</option><option>1/19</option><option>1/20</option></select>
+          <input id="expItem" type="text" required placeholder="項目名稱" class="sm:col-span-2 rounded-xl bg-paper border px-3 py-2 text-sm" />
+          <div class="flex gap-1.5"><input id="expAmount" type="number" required placeholder="金額" class="w-full rounded-xl bg-paper border px-3 py-2 text-sm" /><select id="expCurrency" class="rounded-xl bg-paper border px-2 font-bold"><option value="JPY">¥</option><option value="TWD">NT$</option></select></div>
+          <label class="sm:col-span-2 btn-cute py-2 px-3 rounded-xl bg-paper border text-sm font-bold cursor-pointer flex items-center justify-center gap-2"><i class="fa-solid fa-image"></i><span id="expPhotoStatus">上傳收據／商品照</span><input id="expPhotoInput" type="file" accept="image/*" class="hidden" /></label>
+          <button type="submit" class="sm:col-span-2 btn-cute py-2 rounded-xl bg-akacha text-white font-bold text-sm">加入記帳</button>
+        </form>
+        <div id="expenseTotals" class="text-base font-bold text-indigoJp"></div>
+        <div id="expenseList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- 打卡牆 -->
+    <section id="tab-checkin" class="tab-panel hidden space-y-4">
+      <div class="flex items-center justify-between"><h2 class="font-cute font-black text-xl">📸 拍立得打卡牆</h2><button id="openAddCheckinBtn" class="btn-cute px-4 py-2 rounded-2xl bg-akacha text-white font-bold text-sm">新增打卡點</button></div>
+      <div id="checkinGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <div id="customPanelsContainer"></div>
+  </main>
+
+  <!-- 圖片預覽 -->
+  <div id="photoPreviewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/80 p-4" onclick="closeModal('photoPreviewModal')">
+    <img id="photoPreviewImg" src="" class="max-w-3xl w-full max-h-[85vh] object-contain rounded-2xl" onclick="event.stopPropagation()" />
+  </div>
+
+  <!-- 管理列表 -->
+  <div id="navManageModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4">
+    <div class="bg-paper rounded-3xl w-full max-w-lg p-5 border border-akacha/25 space-y-3">
+      <div class="flex items-center justify-between"><h3 class="font-cute font-black text-xl">管理上方功能列表</h3><button onclick="closeModal('navManageModal')" class="w-8 h-8 rounded-full bg-white border"><i class="fa-solid fa-xmark"></i></button></div>
+      <div id="navManageList" class="space-y-2 max-h-80 overflow-y-auto"></div>
+      <button onclick="closeModal('navManageModal')" class="btn-cute w-full py-2.5 rounded-2xl bg-akacha text-white font-bold text-sm">完成</button>
+    </div>
+  </div>
+
+  <!-- 自訂功能（新增功能列：支援圖片與連結備註） -->
+  <div id="customFeatureModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4">
+    <div class="bg-paper rounded-3xl w-full max-w-md p-5 border border-akacha/25 space-y-3">
+      <div class="flex items-center justify-between"><h3 class="font-cute font-black text-xl">新增自訂功能列表</h3><button onclick="closeModal('customFeatureModal')" class="w-8 h-8 rounded-full bg-white border"><i class="fa-solid fa-xmark"></i></button></div>
+      <form id="customFeatureForm" class="space-y-2.5">
+        <div class="grid grid-cols-3 gap-2">
+          <input id="cfIcon" type="text" value="📌" maxlength="4" class="rounded-xl bg-white border px-3 py-2 text-center text-lg" />
+          <input id="cfTitle" type="text" required placeholder="功能名稱" class="col-span-2 rounded-xl bg-white border px-3 py-2 text-sm" />
+        </div>
+        <textarea id="cfDesc" rows="2" placeholder="說明或備忘內容..." class="w-full rounded-xl bg-white border px-3 py-2 text-sm"></textarea>
+        <input id="cfUrl" type="url" placeholder="連結備註（選填，https://...）" class="w-full rounded-xl bg-white border px-3 py-2 text-sm" />
+        <input id="cfLinkNote" type="text" placeholder="連結備註說明（例如：退稅要帶護照）" class="w-full rounded-xl bg-white border px-3 py-2 text-sm" />
+        <input id="cfPhotoUrl" type="url" placeholder="圖片網址（選填）" class="w-full rounded-xl bg-white border px-3 py-2 text-sm" />
+        <div class="flex items-center gap-2">
+          <label class="btn-cute px-3 py-2 rounded-xl bg-white border text-sm font-bold cursor-pointer"><i class="fa-solid fa-image mr-1"></i>上傳圖片<input id="cfPhotoInput" type="file" accept="image/*" class="hidden" /></label>
+          <span id="cfPhotoStatus" class="text-xs text-inkLight">未選圖</span>
+        </div>
+        <button type="submit" class="btn-cute w-full py-2.5 rounded-2xl bg-matcha text-white font-bold text-sm">建立獨立功能列表</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 同步彈窗 -->
+  <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4">
+    <div class="bg-paper rounded-3xl w-full max-w-md p-5 border border-akacha/25 space-y-3">
+      <div class="flex items-center justify-between"><h3 class="font-cute font-black text-xl">同步／共編</h3><button onclick="closeModal('syncModal')" class="w-8 h-8 rounded-full bg-white border"><i class="fa-solid fa-xmark"></i></button></div>
+      <button id="generateSyncCodeBtn" class="btn-cute w-full py-2.5 rounded-xl bg-akacha text-white font-bold text-sm">產生同步碼（不含照片）</button>
+      <textarea id="syncCodeInput" rows="3" placeholder="貼上同步碼..." class="w-full rounded-xl bg-white border p-2 text-xs font-mono"></textarea>
+      <button id="importSyncCodeBtn" class="btn-cute w-full py-2.5 rounded-xl bg-matcha text-white font-bold text-sm">匯入同步碼</button>
+      <button id="resetDefaultBtn" class="btn-cute w-full py-2 rounded-xl bg-akacha/10 text-akacha text-xs font-bold">重設為預設資料</button>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-ink text-white text-sm font-bold px-4 py-2.5 rounded-full shadow-lg"></div>
+
+  <script>
+    const STORAGE_KEY = "osaka_2027_handbook_fuji_v9_undo";
+    const DATES = ["1/13", "1/14", "1/15", "1/16", "1/17", "1/18", "1/19", "1/20"];
+    const BUILTIN_TABS = [
+      { id: "flight", icon: "✈️", label: "航班住宿" },
+      { id: "transit", icon: "🚇", label: "交通總覽" },
+      { id: "itinerary", icon: "🗓️", label: "每日行程" },
+      { id: "tips", icon: "💡", label: "注意事項" },
+      { id: "steps", icon: "🦶", label: "步數記錄" },
+      { id: "taxfree", icon: "🧾", label: "新制退稅" },
+      { id: "packing", icon: "🧳", label: "行李清單" },
+      { id: "food", icon: "🍜", label: "美食必吃" },
+      { id: "expense", icon: "💰", label: "記帳共編" },
+      { id: "checkin", icon: "📸", label: "打卡牆" }
+    ];
+    const DAY_META = {
+      "1/13": { dayNum: "Day 1", week: "三", weather: { high: 10, low: 3, condition: "cloudy", coldPref: "normal", tripType: "mixed" } },
+      "1/14": { dayNum: "Day 2", week: "四", weather: { high: 9, low: 1, condition: "sunny", coldPref: "normal", tripType: "outdoor" } },
+      "1/15": { dayNum: "Day 3", week: "五", weather: { high: 10, low: 3, condition: "cloudy", coldPref: "normal", tripType: "mixed" } },
+      "1/16": { dayNum: "Day 4", week: "六", weather: { high: 9, low: 2, condition: "sunny", coldPref: "normal", tripType: "outdoor" } },
+      "1/17": { dayNum: "Day 5", week: "日", weather: { high: 10, low: 3, condition: "cloudy", coldPref: "normal", tripType: "mixed" } },
+      "1/18": { dayNum: "Day 6", week: "一", weather: { high: 10, low: 4, condition: "sunny", coldPref: "normal", tripType: "mall" } },
+      "1/19": { dayNum: "Day 7", week: "二", weather: { high: 7, low: 0, condition: "windy", coldPref: "normal", tripType: "outdoor" } },
+      "1/20": { dayNum: "Day 8", week: "三", weather: { high: 10, low: 3, condition: "cloudy", coldPref: "normal", tripType: "mixed" } }
+    };
+
+    const SEPARATE_FEATURE_LISTS = [
+      {
+        id: "custom-threads-guide",
+        icon: "🧭",
+        title: "日本旅遊攻略",
+        desc: "交通、住宿、入境、退稅防詐、27 款 App、檢查清單與穿衣建議",
+        url: "",
+        linkNote: "",
+        photo: "",
+        items: [
+          { id: "g1", text: "1. 京都五次整理攻略（@xixiinjapan2）", note: "重點：交通、住宿、景點玩法、三日行程；清水寺、伏見稻荷、嵐山避開人潮技巧；遊客優惠券可與退稅疊加。", url: "https://www.threads.com/@xixiinjapan2/post/Dhmlp5iGSho", photo: "", done: false },
+          { id: "g2", text: "2. 關西五天懶人行程（@yeizi9826）", note: "重點：大阪市區、大阪城與通天閣、環球影城、奈良、京都。", url: "https://www.threads.com/@yeizi9826/post/DhWv3LzD0Yn", photo: "", done: false },
+          { id: "g3", text: "3. 2026 日本入境全攻略（@qinger425）", note: "重點：Visit Japan Web 提前填寫、台灣護照免簽、入境問題填寫、遊客優惠券與退稅。", url: "https://www.threads.com/@qinger425/post/DhWxjQhHxrL", photo: "", done: false },
+          { id: "g4", text: "4. 日本退稅後信用卡被盜刷經驗（@yishing_8825）", note: "重點：作者在北海道使用信用卡退稅後疑似被盜刷，建議能選現金退稅就選現金；並整理停卡、爭議款與聯絡 Apple 的處理方式。", url: "https://www.threads.com/@yishing_8825/post/DhnLKZEIJlD", photo: "", done: false },
+          { id: "g5", text: "5. 日本自由行 27 款 App（@airi18.12）", note: "重點：作者精選常去日本使用的 27 款 App，細節在圖片中。", url: "https://www.threads.com/@airi18.12/post/DhX61OEGAPK", photo: "", done: false },
+          { id: "g6", text: "6. 日本旅遊檢查清單（@travel_susanna_）", note: "重點：必填資料、人身安全、實用 App、便利小物；留言另有行李清單與自由行注意事項。", url: "https://www.threads.com/@travel_susanna_/post/DhfZcrmGHHB", photo: "", done: false },
+          { id: "g7", text: "7. 冬天去東京、大阪穿衣建議（@thyfox6）", note: "重點：室外寒冷，但電車與百貨公司暖氣強，超厚高領毛衣與極暖發熱衣容易悶熱。", url: "https://www.threads.com/@thyfox6/post/DhhMYNwI3mZ", photo: "", done: false },
+          { id: "g8", text: "8. 日本景點票價、預約與購物優惠券（@wang.wang998）", note: "重點：景點票價與預約整理，附唐吉訶德、Bic Camera、杉藥局等電子折扣券資訊。", url: "https://www.threads.com/@wang.wang998/post/DhX1-INEtdQ", photo: "", done: false }
+        ]
+      },
+      {
+        id: "custom-threads-shopping",
+        icon: "🛍️",
+        title: "購物優惠",
+        desc: "商場樓層、深夜唐吉訶德、退稅價差與優惠券整理",
+        url: "",
+        linkNote: "",
+        photo: "",
+        items: [
+          { id: "s9", text: "9. 天王寺四大商場購物指南（@spirit.vision.studio）", note: "重點：MIO、近鐵百貨、Hoop、Q's Mall 各樓層適合買的東西。", url: "https://www.threads.com/@spirit.vision.studio/post/DhnxksfEfao", photo: "", done: false },
+          { id: "s10", text: "10. 大阪唐吉訶德深夜營業店家（@shuxin322）", note: "重點：道頓堀、御堂筋、梅田本店 24 小時；千日前店至凌晨 4 點，新世界 MEGA 店至凌晨 5 點；貼文提到滿額折扣券與退稅。", url: "https://www.threads.com/@shuxin322/post/DhWqdkCiPGx", photo: "", done: false },
+          { id: "s11", text: "11. 大阪 GU 外套退稅價（@chi.0129）", note: "重點：台灣約 990 元的外套，在大阪退稅後約 550 元。", url: "https://www.threads.com/@chi.0129/post/DhXTWRTo7vd", photo: "", done: false },
+          { id: "s12", text: "12. UNIQLO 購物貼文（@yc8862026）", note: "重點：原貼文文字僅提到去 UNIQLO 購物，商品細節在圖片中。", url: "https://www.threads.com/@yc8862026/post/DhdelkeE4dW", photo: "", done: false },
+          { id: "s13", text: "13. 東京比台灣便宜的購物清單（@roolez553）", note: "重點：UNIQLO／GU、鬼塚虎、始祖鳥、PORTER、LV、合利他命 EX Plus；並提醒退稅新制與百貨手續費。", url: "https://www.threads.com/@roolez553/post/DhXZ4H6GHy2", photo: "", done: false },
+          { id: "s14", text: "14. 大阪購物價差討論（@bat.12453990）", note: "重點：討論大阪與台灣價差最大的藥妝、精品與伴手禮；留言內容未包含在此整理中。", url: "https://www.threads.com/@bat.12453990/post/DhSxH3tH6Pr", photo: "", done: false },
+          { id: "s15", text: "15. 大阪自由行優惠券整理（@jiajia14740）", note: "重點：遊客專屬優惠券結帳掃碼使用，截圖不能用，可與退稅疊加；退稅需保留護照登記與收據。", url: "https://www.threads.com/@jiajia14740/post/DhZX6qKk5gn", photo: "", done: false }
+        ]
+      },
+      {
+        id: "custom-threads-food",
+        icon: "🍽️",
+        title: "其他美食",
+        desc: "京都逛店、高雄主食與大阪神戶美食整理",
+        url: "",
+        linkNote: "",
+        photo: "",
+        items: [
+          { id: "f16", text: "16. 京都逛店指南（@jjjjj__ot）", note: "重點：作者整理京都必逛店家，完整清單需留言索取；內容也有英文版。", url: "https://www.threads.com/@jjjjj__ot/post/Dguq0Lmo431", photo: "", done: false },
+          { id: "f17", text: "17. 高雄好吃主食整理（@whxhwyx）", note: "重點：高雄主食推薦，店家細節主要在圖片或留言中。", url: "https://www.threads.com/@whxhwyx/post/DgovAIBGBx4", photo: "", done: false },
+          { id: "f18", text: "18. 大阪與神戶最喜歡的 10 樣美食（@yunaa_0.0）", note: "重點：神戶牛燒肉、梅田章魚燒、壽喜燒、環球影城食物、甜點、牛舌、拉麵等。", url: "https://www.threads.com/@yunaa_0.0/post/DhWq0-ykxZ7", photo: "", done: false }
+        ]
+      },
+      {
+        id: "custom-threads-route",
+        icon: "🗺️",
+        title: "大阪行程與交通",
+        desc: "懶人攻略、轉乘圖鑑、機場票價與必備 App",
+        url: "",
+        linkNote: "",
+        photo: "",
+        items: [
+          { id: "r19", text: "19. 大阪三天兩夜懶人攻略（@liuyuanyuan5566）", note: "重點：第 1 天心齋橋、道頓堀、黑門市場、通天閣；第 2 天大阪城、歷史博物館、梅田夜景；第 3 天環球影城。住宿建議梅田或心齋橋。", url: "https://www.threads.com/@liuyuanyuan5566/post/DhXYfo3Gfgn", photo: "", done: false },
+          { id: "r20", text: "20. 大阪五天四夜自由行筆記（@roolez553）", note: "重點：關西機場、難波心齋橋、道頓堀、環球影城、大阪城、木津市場、梅田、奈良、通天閣、阿倍野、臨空城 Outlet。", url: "https://www.threads.com/@roolez553/post/DhWt8jmmHqb", photo: "", done: false },
+          { id: "r21", text: "21. 大阪轉乘圖鑑（@zhaozhaozhang68）", note: "重點：梅田、心齋橋、難波、大阪城、天王寺、住吉大社與上本町轉乘。", url: "https://www.threads.com/@zhaozhaozhang68/post/DhW-CEUmVO7", photo: "", done: false },
+          { id: "r22", text: "22. 關西機場票價選擇（@feifeideffd）", note: "重點：售票機出現 970 日圓與 1,840 日圓起兩種價格，選擇取決於目的地。", url: "https://www.threads.com/@feifeideffd/post/DhmIgZXiHmO", photo: "", done: false },
+          { id: "r23", text: "23. 阪急到梅田轉 JR 經驗（@2026simple_living）", note: "重點：第一次搭阪急到梅田，跟著人潮走便找到 JR。", url: "https://www.threads.com/@2026simple_living/post/DhXqQS4mHX6", photo: "", done: false },
+          { id: "r24", text: "24. 大阪四次旅遊攻略與必備 App（@linll665344）", note: "重點：景點、行程、交通、美食與必備 App，特別提到 12 月至 2 月前往的旅客。", url: "https://www.threads.com/@linll665344/post/DhfxDwbH_zv", photo: "", done: false }
+        ]
+      }
+    ];
+
+    const DEFAULT_DATA = {
+      appMeta: { icon: "🗻", title: "2027大阪旅遊❤️", subtitle: "1/13–1/20・富士藍白慢旅" },
+      flight: { badge: "TPE ↔ KIX・2成人", outDate: "去程 1/13", outDepTime: "07:00", outDepPort: "TPE", outArrTime: "10:25", outArrPort: "KIX", retDate: "回程 1/20", retDepTime: "18:55", retDepPort: "KIX", retArrTime: "21:30", retArrPort: "TPE" },
+      hotel: { name: "住宿：FDS ZEAL（櫻川）", addr: "2 Chome-9-23 Sakuragawa, Naniwa Ward, Osaka, 556-0022 日本", vouchers: [] },
+      flightNotes: "・Visit Japan Web QR Code\n・住宿憑證與護照影本",
+      tabOrder: [
+        "flight", "transit", "itinerary", "tips", "steps", "taxfree", "packing", "food", "expense", "checkin",
+        "custom-threads-guide", "custom-threads-shopping", "custom-threads-food", "custom-threads-route"
+      ],
+      hiddenTabs: ["steps", "checkin"],
+      dayTitles: {
+        "1/13": "抵達關西・難波／心齋橋",
+        "1/14": "京都清水寺・伏見稻荷・嵐山",
+        "1/15": "大阪城・黑門市場・通天閣",
+        "1/16": "奈良公園・東大寺・CITY",
+        "1/17": "USJ 環球影城全天",
+        "1/18": "梅田商圈・百貨購物",
+        "1/19": "臨空城 Outlet・市區補貨",
+        "1/20": "市區收尾・關西機場返台"
+      },
+      taxNotes: "【新制退稅重點】\n1. 退稅建議優先選現金，降低信用卡盜刷風險。\n2. 優惠券需現場掃碼，截圖多半不可用。",
+      exchangeRate: 0.204,
+      stepGoal: 12000,
+      stepsByDate: Object.fromEntries(DATES.map(d => [d, 0])),
+      weatherByDate: Object.fromEntries(DATES.map(d => [d, { ...DAY_META[d].weather }])),
+      customFeatures: SEPARATE_FEATURE_LISTS,
+      tips: [{ id: "tip1", priority: "high", category: "退稅防詐", title: "退稅優先選現金", content: "保留護照登記與收據，異常立即聯絡發卡行。", url: "", photo: "" }],
+      packing: [{ id: "p1", category: "證件／網路", name: "eSIM / 漫遊 / Visit Japan Web", checked: false, photo: "" }],
+      itineraries: [{ id: "i1", date: "1/13", time: "10:25 – 12:30", transport: "南海 Rapi:t", route: "KIX → 難波 → 櫻川", title: "抵達關西・前往 FDS ZEAL", note: "寄放行李", photo: "" }],
+      foods: [{ id: "f_default", name: "大阪燒／章魚燒清單", date: "1/13", area: "難波", note: "待補", url: "", eaten: false, photo: "" }],
+      expenses: [{ id: "e1", date: "1/13", item: "Rapi:t 車票", amount: 1450, currency: "JPY", photo: "" }],
+      checkins: [{ id: "c1", title: "道頓堀跑跑人", note: "1/13 夜晚打卡", photo: "" }]
+    };
+
+    let appData = structuredClone(DEFAULT_DATA);
+    const undoStack = [];
+    let currentTab = "custom-threads-guide";
+    let pendingCfPhoto = "";
+
+    function esc(s = "") {
+      return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
+
+    function previewPhoto(src) {
+      if (!src) return;
+      document.getElementById("photoPreviewImg").src = src;
+      openModal("photoPreviewModal");
+    }
+
+    function copyText(text, msg) {
+      navigator.clipboard?.writeText(text || "");
+      showToast(msg || "已複製");
+    }
+
+    function updateUndoUi() {
+      const btn = document.getElementById("undoActionBtn");
+      const badge = document.getElementById("undoCountBadge");
+      btn.disabled = undoStack.length === 0;
+      badge.textContent = String(undoStack.length);
+    }
+
+    function commitChange(toastMsg = "已儲存") {
+      undoStack.push(JSON.stringify(appData));
+      if (undoStack.length > 30) undoStack.shift();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        document.getElementById("saveStatusText").innerHTML = '<i class="fa-solid fa-circle-check"></i> 已儲存在本機';
+      } catch {
+        document.getElementById("saveStatusText").innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> 儲存空間已滿';
+      }
+      updateUndoUi();
+      if (toastMsg) showToast(toastMsg);
+    }
+
+    function undoLastStep() {
+      if (!undoStack.length) return;
+      appData = JSON.parse(undoStack.pop());
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch {}
+      renderAll();
+      showToast("已返回上一步操作");
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appData = {
+            ...structuredClone(DEFAULT_DATA),
+            ...parsed,
+            customFeatures: Array.isArray(parsed.customFeatures) && parsed.customFeatures.length
+              ? parsed.customFeatures
+              : structuredClone(SEPARATE_FEATURE_LISTS)
+          };
+        }
+      } catch {}
+    }
+
+    function getAllTabs() {
+      const map = Object.fromEntries(BUILTIN_TABS.map(t => [t.id, { ...t, isCustom: false }]));
+      (appData.customFeatures || []).forEach(cf => {
+        map[cf.id] = { id: cf.id, icon: cf.icon || "📌", label: cf.title, isCustom: true };
+      });
+      const order = [...(appData.tabOrder || [])];
+      Object.keys(map).forEach(k => { if (!order.includes(k)) order.push(k); });
+      return order.filter(k => map[k]).map(k => map[k]);
+    }
+
+    function renderNavTabs() {
+      const bar = document.getElementById("navTabsBar");
+      const hidden = new Set(appData.hiddenTabs || []);
+      const visible = getAllTabs().filter(t => !hidden.has(t.id));
+      if (!visible.some(t => t.id === currentTab) && visible[0]) currentTab = visible[0].id;
+      bar.innerHTML = visible.map(t => {
+        const active = t.id === currentTab;
+        return `<button onclick="switchTab('${t.id}')" class="shrink-0 px-3.5 py-2 rounded-2xl text-sm font-cute font-bold border ${active ? "bg-akacha text-white border-akacha shadow-sticker" : "bg-cream text-ink border-akacha/20"}">${esc(t.icon)} ${esc(t.label)}</button>`;
+      }).join("");
+    }
+
+    function switchTab(id) {
+      currentTab = id;
+      document.querySelectorAll(".tab-panel").forEach(el => el.classList.add("hidden"));
+      const panel = document.getElementById("tab-" + id);
+      if (panel) panel.classList.remove("hidden");
+      renderNavTabs();
+    }
+
+    function renderCustomPanels() {
+      const container = document.getElementById("customPanelsContainer");
+      container.innerHTML = (appData.customFeatures || []).map(cf => {
+        const itemsHtml = (cf.items || []).map(item => `
+          <div class="rounded-2xl bg-paper p-3.5 border border-akacha/15 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <label class="flex items-start gap-2.5 cursor-pointer flex-1">
+                <input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleFeatureItem('${cf.id}','${item.id}')" class="mt-1 w-4 h-4 accent-akacha" />
+                <div class="min-w-0 flex-1">
+                  <div class="font-bold text-sm ${item.done ? "line-through text-inkLight" : "text-ink"}">${esc(item.text)}</div>
+                  ${item.note ? `<div class="text-xs text-inkLight mt-0.5">${esc(item.note)}</div>` : ""}
+                  ${item.url ? `<a href="${esc(item.url)}" target="_blank" rel="noopener" class="inline-block text-xs font-bold text-indigoJp mt-1 underline">開啟連結 ↗</a>` : ""}
+                </div>
+              </label>
+              <button onclick="deleteFeatureItem('${cf.id}','${item.id}')" class="text-xs text-inkLight hover:text-akacha px-2 py-1"><i class="fa-solid fa-trash"></i></button>
+            </div>
+            ${item.photo ? `<img src="${esc(item.photo)}" onclick="previewPhoto(this.src)" class="w-full max-h-48 object-cover rounded-xl border cursor-pointer" />` : ""}
+          </div>
+        `).join("");
+
+        return `
+          <section id="tab-${esc(cf.id)}" class="tab-panel ${currentTab === cf.id ? "" : "hidden"} space-y-4">
+            <div class="bg-cream/95 rounded-3xl p-5 border border-akacha/15 shadow-card space-y-4">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h2 class="font-cute font-black text-xl text-ink">${esc(cf.icon || "📌")} ${esc(cf.title)}</h2>
+                  ${cf.desc ? `<p class="text-sm text-inkLight mt-0.5">${esc(cf.desc)}</p>` : ""}
+                  ${cf.url ? `<div class="mt-1"><a href="${esc(cf.url)}" target="_blank" rel="noopener" class="text-xs font-bold text-indigoJp underline">連結備註 ↗</a>${cf.linkNote ? `<span class="text-xs text-inkLight ml-2">${esc(cf.linkNote)}</span>` : ""}</div>` : ""}
+                </div>
+                <button onclick="deleteCustomFeature('${cf.id}')" class="btn-cute px-3 py-1.5 rounded-xl bg-paper border text-xs font-bold text-inkLight">移除列表</button>
+              </div>
+              ${cf.photo ? `<img src="${esc(cf.photo)}" onclick="previewPhoto(this.src)" class="w-full max-h-56 object-cover rounded-2xl border cursor-pointer" />` : ""}
+
+              <form onsubmit="addFeatureItem(event,'${cf.id}')" class="rounded-2xl bg-paper p-3.5 border border-dashed border-akacha/35 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input name="text" required placeholder="新增項目或標題..." class="rounded-xl bg-white border px-3 py-2 text-sm" />
+                <input name="url" type="url" placeholder="連結網址（選填，https://...）" class="rounded-xl bg-white border px-3 py-2 text-sm" />
+                <input name="note" placeholder="連結備註（選填）" class="rounded-xl bg-white border px-3 py-2 text-sm" />
+                <input name="photoUrl" type="url" placeholder="圖片網址（選填）" class="rounded-xl bg-white border px-3 py-2 text-sm" />
+                <label class="btn-cute px-3 py-2 rounded-xl bg-white border text-xs font-bold cursor-pointer flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-image"></i><span>上傳本機圖片</span>
+                  <input name="photoFile" type="file" accept="image/*" class="hidden" onchange="setInlineFileLabel(this)" />
+                </label>
+                <button type="submit" class="btn-cute px-4 py-2 rounded-xl bg-matcha text-white text-sm font-bold">＋ 新增到此列表</button>
+              </form>
+
+              <div class="space-y-2.5">${itemsHtml || '<div class="text-sm text-inkLight">尚無項目</div>'}</div>
+            </div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    window.setInlineFileLabel = (input) => {
+      const span = input.closest("label")?.querySelector("span");
+      if (span && input.files?.[0]) span.textContent = input.files[0].name;
+    };
+
+    window.addFeatureItem = async (e, featureId) => {
+      e.preventDefault();
+      const form = e.target;
+      const cf = appData.customFeatures.find(f => f.id === featureId);
+      if (!cf) return;
+      let photo = form.photoUrl.value.trim();
+      const file = form.photoFile.files?.[0];
+      if (file) {
+        photo = await new Promise((resolve) => {
+          const r = new FileReader();
+          r.onload = () => resolve(r.result);
+          r.readAsDataURL(file);
+        });
+      }
+      cf.items = cf.items || [];
+      cf.items.unshift({
+        id: "item_" + Date.now().toString(36),
+        text: form.text.value.trim(),
+        url: form.url.value.trim(),
+        note: form.note.value.trim(),
+        photo,
+        done: false
+      });
+      form.reset();
+      const span = form.querySelector("label span");
+      if (span) span.textContent = "上傳本機圖片";
+      commitChange("已新增項目（可按復原）");
+      renderCustomPanels();
+    };
+
+    window.toggleFeatureItem = (featureId, itemId) => {
+      const cf = appData.customFeatures.find(f => f.id === featureId);
+      const item = cf?.items?.find(i => i.id === itemId);
+      if (!item) return;
+      item.done = !item.done;
+      commitChange("");
+      renderCustomPanels();
+    };
+
+    window.deleteFeatureItem = (featureId, itemId) => {
+      const cf = appData.customFeatures.find(f => f.id === featureId);
+      if (!cf) return;
+      cf.items = (cf.items || []).filter(i => i.id !== itemId);
+      commitChange("已刪除項目");
+      renderCustomPanels();
+    };
+
+    window.deleteCustomFeature = (featureId) => {
+      appData.customFeatures = (appData.customFeatures || []).filter(f => f.id !== featureId);
+      appData.tabOrder = (appData.tabOrder || []).filter(id => id !== featureId);
+      if (currentTab === featureId) currentTab = "flight";
+      commitChange("已移除功能列表");
+      renderAll();
+    };
+
+    function renderAll() {
+      document.getElementById("appIconDisplay").textContent = appData.appMeta.icon;
+      document.getElementById("appTitleDisplay").textContent = appData.appMeta.title;
+      document.getElementById("appSubtitleDisplay").textContent = appData.appMeta.subtitle;
+      document.getElementById("flightNotesInput").value = appData.flightNotes || "";
+      document.getElementById("taxNotesInput").value = appData.taxNotes || "";
+      document.getElementById("rateInput").value = appData.exchangeRate || 0.204;
+      document.getElementById("stepGoalInput").value = appData.stepGoal || 12000;
+      renderNavTabs();
+      renderCustomPanels();
+      switchTab(currentTab);
+      updateUndoUi();
+    }
+
+    document.getElementById("undoActionBtn").addEventListener("click", undoLastStep);
+
+    document.getElementById("openNavManageBtn").addEventListener("click", () => {
+      const hidden = new Set(appData.hiddenTabs || []);
+      document.getElementById("navManageList").innerHTML = getAllTabs().map(t => `
+        <label class="flex items-center justify-between bg-white rounded-xl px-3.5 py-2.5 border">
+          <span class="font-bold text-sm">${esc(t.icon)} ${esc(t.label)}</span>
+          <input type="checkbox" ${!hidden.has(t.id) ? "checked" : ""} onchange="toggleTabVisibility('${t.id}', this.checked)" class="w-4 h-4 accent-akacha" />
+        </label>
+      `).join("");
+      openModal("navManageModal");
+    });
+
+    window.toggleTabVisibility = (id, visible) => {
+      const set = new Set(appData.hiddenTabs || []);
+      if (visible) set.delete(id); else set.add(id);
+      appData.hiddenTabs = [...set];
+      commitChange("");
+      renderNavTabs();
+    };
+
+    document.getElementById("cfPhotoInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        pendingCfPhoto = r.result;
+        document.getElementById("cfPhotoStatus").textContent = file.name;
+      };
+      r.readAsDataURL(file);
+    });
+
+    document.getElementById("openCustomFeatureBtn").addEventListener("click", () => {
+      pendingCfPhoto = "";
+      document.getElementById("cfPhotoStatus").textContent = "未選圖";
+      openModal("customFeatureModal");
+    });
+
+    document.getElementById("customFeatureForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = "custom-" + Date.now().toString(36);
+      const photo = document.getElementById("cfPhotoUrl").value.trim() || pendingCfPhoto || "";
+      appData.customFeatures.push({
+        id,
+        icon: document.getElementById("cfIcon").value.trim() || "📌",
+        title: document.getElementById("cfTitle").value.trim(),
+        desc: document.getElementById("cfDesc").value.trim(),
+        url: document.getElementById("cfUrl").value.trim(),
+        linkNote: document.getElementById("cfLinkNote").value.trim(),
+        photo,
+        items: []
+      });
+      appData.tabOrder.push(id);
+      currentTab = id;
+      commitChange("已建立獨立功能列表");
+      closeModal("customFeatureModal");
+      e.target.reset();
+      pendingCfPhoto = "";
+      renderAll();
+    });
+
+    document.getElementById("openSyncModalBtn").addEventListener("click", () => openModal("syncModal"));
+    document.getElementById("generateSyncCodeBtn").addEventListener("click", () => {
+      const clone = structuredClone(appData);
+      clone.hotel.vouchers = [];
+      const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(clone))));
+      document.getElementById("syncCodeInput").value = b64;
+      copyText(b64, "已複製同步碼");
+    });
+    document.getElementById("importSyncCodeBtn").addEventListener("click", () => {
+      try {
+        const raw = document.getElementById("syncCodeInput").value.trim();
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        appData = { ...structuredClone(DEFAULT_DATA), ...parsed };
+        commitChange("已匯入同步碼");
+        closeModal("syncModal");
+        renderAll();
+      } catch {
+        showToast("同步碼格式錯誤");
+      }
+    });
+    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+      appData = structuredClone(DEFAULT_DATA);
+      commitChange("已重設為預設資料");
+      closeModal("syncModal");
+      renderAll();
+    });
+
+    loadData();
+    renderAll();
+  </script>
+</body>
+</html>
